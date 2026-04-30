@@ -1,0 +1,47 @@
+schema_version: 1
+
+context:
+  name: spectral-fingerprints
+  version: "2.1.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/spectral_fingerprints-${{ version }}.tar.gz
+  sha256: a8f34b487ff2baf459026a8fae6bfe1b85c149f8828c5b7376660b66f6fa0609
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.22.2
+    - bitarray ==2.4.1
+    - matplotlib-base
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - spectral_fingerprints
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Binary-valued fingerprints for describing spectral properties.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/kubanmar/spectral-fingerprints
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
